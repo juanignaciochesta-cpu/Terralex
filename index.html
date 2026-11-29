@@ -1679,10 +1679,7 @@
                 : '<div class="ficha-placa-vacia">Sin fotograf\u00edas</div>')
         +   '</div>'
         +   '<div class="ficha-panel">'
-        +     '<div>'
-        +       '<img class="ficha-marca" src="logo-cmm.png" alt="CMM">'
-        +       '<div class="ficha-meta">Ficha de propiedad<br>' + this._fecha() + '</div>'
-        +     '</div>'
+        +     '<img class="ficha-marca" src="logo-cmm.png" alt="CMM">'
         +     '<div class="ficha-identidad">'
         +       '<span class="ficha-badge' + (esAlq ? ' alq' : '') + '">'
         +         (esAlq ? 'En alquiler' : 'En venta') + '</span>'
@@ -1713,12 +1710,16 @@
 
         /* ── Cierre ── */
         + '<div class="ficha-pie">'
-        +   '<div><b>CMM \u2014 Estudio Jur\u00eddico e Inmobiliario</b><br>'
-        +     'Tucum\u00e1n 335, Planta Alta \u2014 C\u00f3rdoba<br>'
-        +     '<span class="ficha-pie-dorado">cmmestudio.com.ar</span></div>'
-        +   '<div class="ficha-pie-col"><b>WhatsApp 351-3422063</b><br>'
-        +     'Lunes a viernes de 9 a 17<br>'
-        +     'Hern\u00e1n D. Medah \u2014 Corredor inmobiliario CPI 8098</div>'
+        +   '<div class="ficha-pie-datos">'
+        +     '<div><b>CMM \u2014 Estudio Jur\u00eddico e Inmobiliario</b><br>'
+        +       'Tucum\u00e1n 335, Planta Alta \u2014 C\u00f3rdoba<br>'
+        +       '<span class="ficha-pie-dorado">cmmestudio.com.ar</span></div>'
+        +     '<div class="ficha-pie-col"><b>WhatsApp 351-3422063</b><br>'
+        +       'Lunes a viernes de 9 a 17<br>'
+        +       'Hern\u00e1n D. Medah \u2014 Corredor inmobiliario CPI 8098</div>'
+        +   '</div>'
+        +   '<div class="ficha-pie-fecha">Ficha de propiedad emitida el '
+        +     this._fecha() + '</div>'
         + '</div>'
 
         + '</article>';

@@ -1352,10 +1352,6 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
 }
 .ficha-marca { height: 34px; width: auto; display: block;
   filter: brightness(0) invert(1); opacity: .92; }
-.ficha-meta {
-  font-size: 8px; letter-spacing: .22em; text-transform: uppercase;
-  color: rgba(255,255,255,.45); line-height: 2; margin-top: 7px;
-}
 
 /* ── Identidad de la propiedad, dentro del panel ──────────────────────── */
 .ficha-identidad { margin-top: auto; margin-bottom: 7mm; }
@@ -1432,12 +1428,23 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
 .ficha-pie {
   margin-top: 10mm; background: #0d1e28; color: rgba(255,255,255,.7);
   border-top: 2px solid var(--dorado);
-  padding: 7mm 18mm; display: flex; align-items: center;
-  justify-content: space-between; gap: 20px; font-size: 9px; line-height: 1.9;
+  padding: 7mm 18mm 5mm; font-size: 9px; line-height: 1.9;
+}
+.ficha-pie-datos {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
 .ficha-pie b { color: #fff; font-weight: 500; }
 .ficha-pie-col { text-align: right; }
 .ficha-pie-dorado { color: var(--dorado-claro); }
+/* La fecha cierra la hoja, como el pie de un documento: centrada, chica y
+   separada por un filete. Antes iba suelta debajo del logo y competia con
+   el titulo. */
+.ficha-pie-fecha {
+  margin-top: 5mm; padding-top: 4mm;
+  border-top: 1px solid rgba(255,255,255,.14);
+  text-align: center; font-size: 7.5px; letter-spacing: .24em;
+  text-transform: uppercase; color: rgba(255,255,255,.42); line-height: 1.6;
+}
 
 /* ── Modo impresion ───────────────────────────────────────────────────── */
 @media print {
