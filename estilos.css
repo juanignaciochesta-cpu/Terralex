@@ -1328,22 +1328,37 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
   display: flex; flex-direction: column; position: relative;
 }
 
-/* ── Encabezado ───────────────────────────────────────────────────────── */
-.ficha-encabezado {
-  background: #0d1e28; padding: 8mm 18mm; display: flex;
-  align-items: center; justify-content: space-between; gap: 20px;
-  border-bottom: 2px solid var(--dorado);
-}
-.ficha-marca { height: 30px; width: auto; display: block;
-  filter: brightness(0) invert(1); opacity: .9; }
-.ficha-meta {
-  text-align: right; font-size: 8px; letter-spacing: .22em;
-  text-transform: uppercase; color: rgba(255,255,255,.6); line-height: 2;
-}
-.ficha-meta b { display: block; color: var(--dorado-claro); font-weight: 500; }
+/* ── Encabezado: placa a sangre + panel oscuro ────────────────────────────
+   Las placas que sube el estudio son 1080x1350 (vertical 4:5, el formato de
+   Instagram). Por eso la columna respeta esa relacion: la placa se ve entera,
+   sin recortarle el cartel que trae disenado. */
+.ficha-encabezado { display: flex; align-items: stretch; }
 
-/* ── Identidad de la propiedad ────────────────────────────────────────── */
-.ficha-identidad { padding: 13mm 18mm 0; }
+.ficha-placa {
+  width: 75mm; flex: none; aspect-ratio: 4 / 5;
+  overflow: hidden; background: #efece6;
+}
+.ficha-placa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ficha-placa-vacia {
+  width: 100%; height: 100%; display: flex; align-items: center;
+  justify-content: center; background: linear-gradient(150deg, #16323d, #0d1e28);
+  color: rgba(255,255,255,.4); font-size: 9px; letter-spacing: .22em;
+  text-transform: uppercase; text-align: center; padding: 0 10px;
+}
+
+.ficha-panel {
+  flex: 1; min-width: 0; background: #0d1e28;
+  padding: 12mm 14mm; display: flex; flex-direction: column;
+}
+.ficha-marca { height: 34px; width: auto; display: block;
+  filter: brightness(0) invert(1); opacity: .92; }
+.ficha-meta {
+  font-size: 8px; letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(255,255,255,.45); line-height: 2; margin-top: 7px;
+}
+
+/* ── Identidad de la propiedad, dentro del panel ──────────────────────── */
+.ficha-identidad { margin-top: auto; margin-bottom: 7mm; }
 .ficha-badge {
   display: inline-block; padding: 4px 13px; margin-bottom: 10px;
   background: var(--dorado); color: #fff; border-radius: 2px;
@@ -1352,16 +1367,19 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
 .ficha-badge.alq { background: #3c7a80; }
 .ficha-h1 {
   font-family: 'Cormorant Garamond', serif; font-weight: 500;
-  font-size: 28px; line-height: 1.2; margin: 0 0 11px; color: #14181b;
+  font-size: 28px; line-height: 1.2; margin: 0 0 11px; color: #fff;
 }
 .ficha-identidad-base {
   display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 18px; border-top: 1px solid rgba(145,120,96,.3); padding-top: 10px;
+  gap: 16px; border-top: 1px solid rgba(255,255,255,.28); padding-top: 10px;
 }
-.ficha-barrio { font-size: 11.5px; letter-spacing: .05em; color: #6d6459; }
+.ficha-barrio { font-size: 11.5px; letter-spacing: .05em; color: rgba(255,255,255,.8); }
+/* Jost para los numeros: Cormorant trae cifras de estilo antiguo (el 8, el 9
+   y el 0 bajan de la linea base) y en un precio quedan desparejas. */
 .ficha-precio {
-  font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 500;
-  color: var(--dorado); white-space: nowrap; line-height: 1;
+  font-family: 'Jost', sans-serif; font-weight: 400; font-size: 25px;
+  letter-spacing: .02em; font-variant-numeric: tabular-nums;
+  color: var(--dorado-claro); white-space: nowrap; line-height: 1.1;
 }
 
 /* ── Cuerpo ───────────────────────────────────────────────────────────── */
@@ -1375,14 +1393,14 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
   background: #fbfaf7;
 }
 .ficha-dato { padding: 0 16px; border-left: 1px solid rgba(145,120,96,.18); }
-.ficha-dato:first-child { border-left: 0; padding-left: 0; }
+.ficha-dato:first-child { border-left: 0; padding-left: 16px; }
 .ficha-dato-label {
   font-size: 8px; letter-spacing: .2em; text-transform: uppercase;
   color: var(--dorado); margin-bottom: 5px;
 }
 .ficha-dato-valor {
   font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 500;
-  color: #1a1a1a; line-height: 1.2;
+  color: #1a1a1a; line-height: 1.2; font-variant-numeric: lining-nums tabular-nums;
 }
 
 .ficha-seccion { padding-top: 9mm; }
@@ -1431,7 +1449,7 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
   .ficha, .ficha * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   .ficha + .ficha { break-before: page; page-break-before: always; }
-  .ficha-encabezado, .ficha-identidad, .ficha-datos, .ficha-foto, .ficha-pie {
+  .ficha-encabezado, .ficha-datos, .ficha-foto, .ficha-pie {
     break-inside: avoid; page-break-inside: avoid;
   }
 }

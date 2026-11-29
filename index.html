@@ -1671,20 +1671,27 @@
 
       return '<article class="ficha">'
 
-        /* ── Encabezado ── */
+        /* ── Encabezado: la placa de resumen y el panel oscuro ── */
         + '<div class="ficha-encabezado">'
-        +   '<img class="ficha-marca" src="logo-cmm.png" alt="CMM">'
-        +   '<div class="ficha-meta"><b>Ficha de propiedad</b>' + this._fecha() + '</div>'
-        + '</div>'
-
-        /* ── Identidad ── */
-        + '<div class="ficha-identidad">'
-        +   '<span class="ficha-badge' + (esAlq ? ' alq' : '') + '">'
-        +     (esAlq ? 'En alquiler' : 'En venta') + '</span>'
-        +   '<h1 class="ficha-h1">' + esc(p.titulo) + '</h1>'
-        +   '<div class="ficha-identidad-base">'
-        +     '<span class="ficha-barrio">' + esc(p.barrio) + '</span>'
-        +     '<span class="ficha-precio">' + esc(p.precio || 'Consultar') + '</span>'
+        +   '<div class="ficha-placa">'
+        +     (fotos.length
+                ? '<img src="' + esc(fotos[0]) + '" alt="">'
+                : '<div class="ficha-placa-vacia">Sin fotograf\u00edas</div>')
+        +   '</div>'
+        +   '<div class="ficha-panel">'
+        +     '<div>'
+        +       '<img class="ficha-marca" src="logo-cmm.png" alt="CMM">'
+        +       '<div class="ficha-meta">Ficha de propiedad<br>' + this._fecha() + '</div>'
+        +     '</div>'
+        +     '<div class="ficha-identidad">'
+        +       '<span class="ficha-badge' + (esAlq ? ' alq' : '') + '">'
+        +         (esAlq ? 'En alquiler' : 'En venta') + '</span>'
+        +       '<h1 class="ficha-h1">' + esc(p.titulo) + '</h1>'
+        +       '<div class="ficha-identidad-base">'
+        +         '<span class="ficha-barrio">' + esc(p.barrio) + '</span>'
+        +         '<span class="ficha-precio">' + esc(p.precio || 'Consultar') + '</span>'
+        +       '</div>'
+        +     '</div>'
         +   '</div>'
         + '</div>'
 
