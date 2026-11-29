@@ -1359,10 +1359,15 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
 /* align-self es imprescindible: el logo es hijo directo del panel, que es un
    flex en columna, y el stretch del eje cruzado lo estira a lo ancho y lo
    achata. width:auto no alcanza contra eso. Mismo criterio que .footer-logo. */
+/* Aca va logo-cmm-reverso.png, no el logo comun con filter: invert(). El logo
+   tiene dos colores -el azul del texto y el dorado del isotipo- y invert() los
+   aplasta a los dos en un mismo blanco: el edificio y la curva desaparecen y
+   la marca queda como una mancha. El reverso lleva el texto en blanco y
+   conserva el dorado. A 34px ademas no se leia "CHESTA | MAURINO | MEDAH", por
+   eso sube a 46. */
 .ficha-marca {
-  height: auto; max-height: 34px; width: auto;
+  height: auto; max-height: 46px; width: auto;
   align-self: flex-start; display: block;
-  filter: brightness(0) invert(1); opacity: .92;
 }
 
 /* ── Identidad de la propiedad, dentro del panel ──────────────────────── */
