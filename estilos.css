@@ -1398,9 +1398,13 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
   font-size: 8px; letter-spacing: .2em; text-transform: uppercase;
   color: var(--dorado); margin-bottom: 5px;
 }
+/* Misma familia que el precio: los numeros de la ficha hablan todos en Jost.
+   17px porque la altura de x de Jost es mayor y a 19px se veia mas grande
+   que el Cormorant que reemplaza. */
 .ficha-dato-valor {
-  font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 500;
-  color: #1a1a1a; line-height: 1.2; font-variant-numeric: lining-nums tabular-nums;
+  font-family: 'Jost', sans-serif; font-size: 17px; font-weight: 400;
+  letter-spacing: .02em; font-variant-numeric: tabular-nums;
+  color: #1a1a1a; line-height: 1.25;
 }
 
 .ficha-seccion { padding-top: 9mm; }
