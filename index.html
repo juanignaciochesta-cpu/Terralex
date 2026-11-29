@@ -1735,7 +1735,12 @@
         return new Promise(function(res) {
           var fin = function() { img.onload = img.onerror = null; res(); };
           img.onload = fin;
-          img.onerror = function() { img.closest('.ficha-foto').style.display = 'none'; fin(); };
+          img.onerror = function() {
+            // El logo tambien pasa por aca y no esta dentro de .ficha-foto.
+            var caja = img.closest('.ficha-foto');
+            if (caja) caja.style.display = 'none';
+            fin();
+          };
           setTimeout(fin, 8000);   // una foto trabada no bloquea la impresion
         });
       }));

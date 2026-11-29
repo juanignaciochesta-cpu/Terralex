@@ -1365,9 +1365,18 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
    la marca queda como una mancha. El reverso lleva el texto en blanco y
    conserva el dorado. A 34px ademas no se leia "CHESTA | MAURINO | MEDAH", por
    eso sube a 46. */
+/* Las dos medidas van fijas a proposito. Con width:auto el ancho sale de la
+   relacion intrinseca de la imagen, y eso solo funciona si el navegador ya
+   decodifico el archivo: si todavia no lo bajo, no hay relacion de la que
+   sacarlo, el ancho queda en auto y el stretch del flex lo estira hasta llenar
+   el panel. Eso es lo que pasaba al imprimir -la ficha se arma y se manda a
+   imprimir en el acto- y por eso en pantalla, con el logo ya cacheado, se veia
+   bien. 170 = 46 x 3.711, la relacion del archivo. object-fit: contain es el
+   cinturon: aunque alguna de las dos medidas se fuera, el dibujo no se
+   deforma, entra. */
 .ficha-marca {
-  height: auto; max-height: 46px; width: auto;
-  align-self: flex-start; display: block;
+  width: 170px; height: 46px; object-fit: contain; object-position: left center;
+  align-self: flex-start; flex: none; display: block;
 }
 
 /* ── Identidad de la propiedad, dentro del panel ──────────────────────── */
