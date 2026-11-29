@@ -1413,11 +1413,21 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
 }
 
 /* ── Cuerpo ───────────────────────────────────────────────────────────── */
-.ficha-cuerpo { padding: 0 18mm; flex: 1; }
+/* box-decoration-break: clone hace que cada pedazo del cuerpo repita su
+   padding. Sin eso el padding sale una sola vez, en la primera hoja, y si la
+   descripcion se pasa de pagina la hoja siguiente arranca con el texto pegado
+   al borde del papel. Va aca y no como margen de @page a proposito: el
+   encabezado y el pie van a sangre, y un margen de pagina los cortaria. Ademas
+   @page :first es del documento entero, asi que con el PDF de todas las fichas
+   solo la primera hoja de la primera ficha quedaria bien. */
+.ficha-cuerpo {
+  padding: 12mm 18mm 14mm; flex: 1;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 
 .ficha-datos {
   display: grid; grid-template-columns: repeat(3, 1fr);
-  margin-top: 9mm; padding: 7mm 0;
+  padding: 7mm 0;
   border-top: 1px solid rgba(145,120,96,.18);
   border-bottom: 1px solid rgba(145,120,96,.18);
   background: #fbfaf7;
@@ -1467,7 +1477,7 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
 
 /* ── Cierre ───────────────────────────────────────────────────────────── */
 .ficha-pie {
-  margin-top: 10mm; background: #0d1e28; color: rgba(255,255,255,.7);
+  margin-top: 4mm; background: #0d1e28; color: rgba(255,255,255,.7);
   border-top: 2px solid var(--dorado);
   padding: 7mm 18mm 5mm; font-size: 9px; line-height: 1.9;
 }
@@ -1504,4 +1514,22 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
   .ficha-encabezado, .ficha-datos, .ficha-foto, .ficha-pie {
     break-inside: avoid; page-break-inside: avoid;
   }
+
+  /* La galeria entera pasa a la hoja siguiente si no entra en lo que queda:
+     antes el corte caia a mitad de la fila de fotos y salian partidas. */
+  .ficha-seccion.fotos { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Chrome no respeta break-inside en los hijos de un grid cuando el grid se
+     parte entre hojas, y por eso las fotos salian cortadas igual. Con
+     inline-block si lo respeta, asi que en papel la grilla se arma a mano. */
+  .ficha-galeria { display: block; font-size: 0; }
+  .ficha-foto {
+    display: inline-block; vertical-align: top;
+    width: calc((100% - 10mm) / 3); margin: 0 5mm 5mm 0;
+  }
+  .ficha-foto:nth-child(3n) { margin-right: 0; }
+
+  /* Si la descripcion igual tiene que partirse, que no quede una linea
+     suelta de un lado ni del otro. */
+  .ficha-desc { orphans: 3; widows: 3; }
 }
