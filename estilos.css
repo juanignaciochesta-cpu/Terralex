@@ -1332,10 +1332,16 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
    Las placas que sube el estudio son 1080x1350 (vertical 4:5, el formato de
    Instagram). Por eso la columna respeta esa relacion: la placa se ve entera,
    sin recortarle el cartel que trae disenado. */
-.ficha-encabezado { display: flex; align-items: stretch; }
+/* El fondo oscuro va en la fila entera: si el panel crece porque el titulo
+   ocupa muchas lineas, lo que sobra debajo de la placa queda oscuro y se lee
+   como parte del panel, en vez de un hueco blanco. */
+.ficha-encabezado { display: flex; align-items: stretch; background: #0d1e28; }
 
+/* align-self evita que el stretch de la fila la estire: sin esto, un titulo
+   largo agranda el panel, la placa lo acompana y object-fit le recorta arriba
+   y abajo justo el cartel que trae disenado. */
 .ficha-placa {
-  width: 75mm; flex: none; aspect-ratio: 4 / 5;
+  width: 75mm; flex: none; aspect-ratio: 4 / 5; align-self: flex-start;
   overflow: hidden; background: #efece6;
 }
 .ficha-placa img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1350,8 +1356,14 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
   flex: 1; min-width: 0; background: #0d1e28;
   padding: 12mm 14mm; display: flex; flex-direction: column;
 }
-.ficha-marca { height: 34px; width: auto; display: block;
-  filter: brightness(0) invert(1); opacity: .92; }
+/* align-self es imprescindible: el logo es hijo directo del panel, que es un
+   flex en columna, y el stretch del eje cruzado lo estira a lo ancho y lo
+   achata. width:auto no alcanza contra eso. Mismo criterio que .footer-logo. */
+.ficha-marca {
+  height: auto; max-height: 34px; width: auto;
+  align-self: flex-start; display: block;
+  filter: brightness(0) invert(1); opacity: .92;
+}
 
 /* ── Identidad de la propiedad, dentro del panel ──────────────────────── */
 .ficha-identidad { margin-top: auto; margin-bottom: 7mm; }
