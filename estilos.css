@@ -734,6 +734,10 @@ footer {
 .admin-field textarea { resize: vertical; min-height: 90px; }
 
 .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* Los tres campos de medidas son valores cortos ("320 m2", "3 amb."), asi que
+   entran al lado. auto-fit con minimo es para que en el celular se apilen
+   solos en vez de quedar tres cajas de 60px. */
+.admin-row.tres { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 
 .img-upload-area {
   border: 1.5px dashed rgba(184,154,106,0.3); border-radius: 2px;
@@ -870,6 +874,10 @@ footer {
   font-size: 11px; font-weight: 300; color: var(--gris-texto);
   margin-top: 5px; line-height: 1.5;
 }
+/* Aclaracion que cuelga de una fila entera, no de un campo. Los campos de la
+   fila ya traen su margen de abajo, asi que la subimos para que quede pegada
+   a ellos y le damos el aire del lado del campo que sigue. */
+.admin-hint.suelta { margin-top: -11px; margin-bottom: 18px; }
 
 /* LOGIN MODAL */
 .login-modal {
@@ -1414,6 +1422,13 @@ a.service-item:focus-visible { outline: 2px solid var(--dorado); outline-offset:
   border-bottom: 1px solid rgba(145,120,96,.18);
   background: #fbfaf7;
 }
+/* Con la superficie cubierta cargada son cuatro datos en vez de tres. En A4
+   el cuerpo mide 174mm, asi que cada columna queda en ~43mm: entra bien, solo
+   hay que apretar un poco el aire entre columnas. */
+.ficha-datos.cuatro { grid-template-columns: repeat(4, 1fr); }
+.ficha-datos.cuatro .ficha-dato { padding: 0 11px; }
+.ficha-datos.cuatro .ficha-dato-valor { font-size: 15.5px; }
+
 .ficha-dato { padding: 0 16px; border-left: 1px solid rgba(145,120,96,.18); }
 .ficha-dato:first-child { border-left: 0; padding-left: 16px; }
 .ficha-dato-label {

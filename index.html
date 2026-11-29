@@ -295,16 +295,21 @@
           <input type="text" id="af-barrio" placeholder="Villa Belgrano, Córdoba">
         </div>
 
-        <div class="admin-row">
+        <div class="admin-row tres">
           <div class="admin-field">
-            <label>Superficie (m²)</label>
-            <input type="text" id="af-sup" placeholder="120 m²">
+            <label>Superficie total (m²)</label>
+            <input type="text" id="af-sup" placeholder="320 m²">
+          </div>
+          <div class="admin-field">
+            <label>Superficie cubierta (m²)</label>
+            <input type="text" id="af-supcub" placeholder="180 m²">
           </div>
           <div class="admin-field">
             <label>Ambientes</label>
             <input type="text" id="af-amb" placeholder="3 amb.">
           </div>
         </div>
+        <p class="admin-hint suelta">La cubierta es opcional. Si la dejás vacía se muestra un solo dato de superficie, como hasta ahora.</p>
 
         <div class="admin-field">
           <label>Descripción</label>
@@ -946,7 +951,7 @@
         return {
           id: r.id, tipo: r.tipo, precio: r.precio,
           titulo: r.titulo, barrio: r.barrio,
-          sup: r.sup, amb: r.amb, desc: r.descripcion,
+          sup: r.sup, supCub: r.sup_cubierta, amb: r.amb, desc: r.descripcion,
           wa: r.wa, thumb: r.thumb, fotoCount: r.foto_count,
           _fotosBase: r.id
         };
@@ -1015,7 +1020,8 @@
         + '<div class="prop-title">' + esc(p.titulo) + '</div>'
         + '<div class="prop-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>' + esc(p.barrio) + '</div>'
         + '<div class="prop-specs">'
-        + (p.sup ? '<span class="prop-spec"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/></svg>' + esc(p.sup) + '</span>' : '')
+        + (p.sup ? '<span class="prop-spec"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/></svg>' + esc(p.sup) + (p.supCub ? ' tot.' : '') + '</span>' : '')
+        + (p.supCub ? '<span class="prop-spec"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg>' + esc(p.supCub) + ' cub.</span>' : '')
         + (p.amb ? '<span class="prop-spec"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>' + esc(p.amb) + '</span>' : '')
         + '</div>'
         + (p.desc ? '<div class="prop-desc">' + esc(p.desc.substring(0, 120)) + (p.desc.length > 120 ? '...' : '') + '</div>' : '')
@@ -1084,7 +1090,8 @@
       + '<div class="gallery-titulo">' + esc(p.titulo) + '</div>'
       + '<div class="gallery-barrio"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>' + esc(p.barrio) + '</div>'
       + '<div class="gallery-specs">'
-      + (p.sup ? '<span class="gallery-spec"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/></svg>' + esc(p.sup) + '</span>' : '')
+      + (p.sup ? '<span class="gallery-spec"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/></svg>' + esc(p.sup) + (p.supCub ? ' totales' : '') + '</span>' : '')
+      + (p.supCub ? '<span class="gallery-spec"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg>' + esc(p.supCub) + ' cubiertos</span>' : '')
       + (p.amb ? '<span class="gallery-spec"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>' + esc(p.amb) + '</span>' : '')
       + '</div>'
       + (p.desc ? '<div class="gallery-desc">' + esc(p.desc).replace(/\n/g, '<br>') + '</div>' : '')
@@ -1354,6 +1361,7 @@
           titulo: titulo,
           barrio: barrio,
           sup: document.getElementById('af-sup').value.trim(),
+          sup_cubierta: document.getElementById('af-supcub').value.trim(),
           amb: document.getElementById('af-amb').value.trim(),
           descripcion: document.getElementById('af-desc').value.trim(),
           wa: document.getElementById('af-wa').value.trim(),
@@ -1361,18 +1369,31 @@
           foto_count: fotoCount
         };
 
-        if (editIdx !== null) {
-          await sbFetch('/rest/v1/propiedades?id=eq.' + id, {
-            method: 'PATCH',
-            headers: await sbAuthHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
-            body: JSON.stringify(row)
-          });
-        } else {
-          await sbFetch('/rest/v1/propiedades', {
-            method: 'POST',
-            headers: await sbAuthHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
-            body: JSON.stringify(row)
-          });
+        var escribir = async function(cuerpo) {
+          var h = await sbAuthHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' });
+          if (editIdx !== null) {
+            await sbFetch('/rest/v1/propiedades?id=eq.' + id,
+              { method: 'PATCH', headers: h, body: JSON.stringify(cuerpo) });
+          } else {
+            await sbFetch('/rest/v1/propiedades',
+              { method: 'POST', headers: h, body: JSON.stringify(cuerpo) });
+          }
+        };
+
+        try {
+          await escribir(row);
+        } catch(e) {
+          // La columna sup_cubierta se crea corriendo supabase-sup-cubierta.sql
+          // en el SQL Editor. Si todavia no se corrio, Postgres rechaza toda la
+          // fila: antes que perder la carga entera, guardamos el resto y avisamos.
+          if (e.message && e.message.indexOf('sup_cubierta') !== -1) {
+            var sinCubierta = Object.assign({}, row);
+            delete sinCubierta.sup_cubierta;
+            await escribir(sinCubierta);
+            toast('Se guardó todo menos la superficie cubierta: falta correr supabase-sup-cubierta.sql en Supabase.', true);
+          } else {
+            throw e;
+          }
         }
 
       } catch(e) {
@@ -1393,7 +1414,7 @@
       this._editIdx = null;
       document.getElementById('adminEditBanner').style.display = 'none';
       document.querySelector('.admin-section-title').textContent = 'Cargar nueva propiedad';
-      ['af-precio','af-titulo','af-barrio','af-sup','af-amb','af-desc','af-wa'].forEach(function(fid) {
+      ['af-precio','af-titulo','af-barrio','af-sup','af-supcub','af-amb','af-desc','af-wa'].forEach(function(fid) {
         document.getElementById(fid).value = '';
       });
       document.getElementById('af-tipo').selectedIndex = 0;
@@ -1422,6 +1443,7 @@
       document.getElementById('af-titulo').value = p.titulo || '';
       document.getElementById('af-barrio').value = p.barrio || '';
       document.getElementById('af-sup').value = p.sup || '';
+      document.getElementById('af-supcub').value = p.supCub || '';
       document.getElementById('af-amb').value = p.amb || '';
       document.getElementById('af-desc').value = p.desc || '';
       document.getElementById('af-wa').value = p.wa || '';
@@ -1694,8 +1716,9 @@
 
         /* ── Detalle ── */
         + '<div class="ficha-cuerpo">'
-        +   '<div class="ficha-datos">'
-        +     dato('Superficie', p.sup)
+        +   '<div class="ficha-datos' + (p.supCub ? ' cuatro' : '') + '">'
+        +     dato(p.supCub ? 'Superficie total' : 'Superficie', p.sup)
+        +     (p.supCub ? dato('Superficie cubierta', p.supCub) : '')
         +     dato('Ambientes', p.amb)
         +     dato('Operaci\u00f3n', esAlq ? 'Alquiler' : 'Venta')
         +   '</div>'
