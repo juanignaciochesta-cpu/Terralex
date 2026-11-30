@@ -11,7 +11,13 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     Cross-Origin-Opener-Policy = "same-origin"
     X-DNS-Prefetch-Control = "on"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://smzwkilrkeyitaixvrhl.supabase.co https://www.googletagmanager.com https://www.google.com https://www.google.com.ar https://googleads.g.doubleclick.net https://www.googleadservices.com https://ad.doubleclick.net https://stats.g.doubleclick.net; connect-src 'self' https://smzwkilrkeyitaixvrhl.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://td.doubleclick.net https://ad.doubleclick.net https://stats.g.doubleclick.net https://www.google.com https://www.google.com.ar; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+# OJO con connect-src: googleadservices.com tiene que estar SI O SI.
+# gtag manda la conversion por fetch a www.googleadservices.com/pagead/conversion/
+# y a /ccm/conversion/. Tenerlo solo en script-src y en img-src no alcanza: el
+# navegador bloquea el pedido, el evento nunca llega a Google y en Ads la accion
+# aparece como "Conversion has never received data" aunque el sitio este bien.
+# Nos paso: 4 dias de campanas con cero conversiones medidas por esto.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://smzwkilrkeyitaixvrhl.supabase.co https://www.googletagmanager.com https://www.google.com https://www.google.com.ar https://googleads.g.doubleclick.net https://www.googleadservices.com https://ad.doubleclick.net https://stats.g.doubleclick.net; connect-src 'self' https://smzwkilrkeyitaixvrhl.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://td.doubleclick.net https://ad.doubleclick.net https://stats.g.doubleclick.net https://www.google.com https://www.google.com.ar https://www.googleadservices.com https://googleadservices.com; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 
 # El CSS y el JS son compartidos por la home y las paginas de servicio:
 # conviene que el navegador los reutilice al navegar entre ellas. Cache corto
